@@ -1,32 +1,55 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>CatHub</title>
-  <style>
-    body { font-family: Arial; background: #0d1117; color: white; text-align: center; padding: 40px; }
-    .box { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 20px; max-width: 500px; margin: 15px auto; }
-    a { color: #58a6ff; text-decoration: none; }
-  </style>
+<title>CatHub</title>
+<style>
+body{font-family:Arial;background:#0d1117;color:white;text-align:center;padding:40px}
+.box{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:20px;max-width:500px;margin:15px auto}
+a{color:#58a6ff;text-decoration:none}
+.btn{background:#238636;color:white;padding:10px 20px;border-radius:8px;display:inline-block}
+</style>
 </head>
 <body>
-  <h1>🐱 CatHub</h1>
-  <p>Build Purr-fect Software</p>
-  <div id="list"></div>
+<h1>🐱 CatHub</h1>
+<p>Build Purr-fect Software</p>
+<p><a class="btn" href="https://github.com/geriausiasemilis/cathub">GitHub</a></p>
+<p>⭐ <span id="stars">...</span> stars</p>
 
-  <script>
-    // ADD UR PROJECTS HERE
-    const projects = [
-      { name: "project1", desc: "my first project" },
-      { name: "project2", desc: "my second project" },
-    ];
+<h2>Projects</h2>
+<div id="projects">loading...</div>
 
-    for (const p of projects) {
-      document.getElementById("list").innerHTML += `
-        <div class="box">
-          <h2><a href="projects/${p.name}/">${p.name}</a></h2>
-          <p>${p.desc}</p>
-        </div>`;
-    }
-  </script>
+<h2>Events</h2>
+<div id="events">loading...</div>
+
+<script>
+const repo = "geriausiasemilis/cathub";
+
+// STAR COUNT
+fetch(`https://api.github.com/repos/${repo}`)
+.then(r=>r.json())
+.then(d=>document.getElementById("stars").textContent = d.stargazers_count);
+
+// PROJECTS
+fetch(`https://api.github.com/repos/${repo}/contents/projects`)
+.then(r=>r.json())
+.then(files=>{
+  document.getElementById("projects").innerHTML =
+    files.filter(f=>f.type=="dir").map(f=>`
+      <div class="box"><h2><a href="projects/${f.name}/">${f.name}</a></h2></div>
+    `).join("") || "no projects yet";
+});
+
+// EVENTS
+fetch(`https://api.github.com/repos/${repo}/contents/events`)
+.then(r=>r.json())
+.then(async files=>{
+  let html = "";
+  for (const f of files.filter(f=>f.name.endsWith(".md"))) {
+    const text = await (await fetch(f.download_url)).text();
+    html += `<div class="box">${text.replaceAll("\n","<br>")}</div>`;
+  }
+  document.getElementById("events").innerHTML = html || "no events yet";
+});
+</script>
 </body>
 </html>
