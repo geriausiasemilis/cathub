@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CatHub — Where Cats Commit Code</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #f78166;
+      --accent-hover: #ffa28b;
+      --btn-bg: #238636;
+      --btn-hover: #2ea043;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navbar */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text);
+    }
+
+    nav a {
+      color: var(--text);
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: background 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background-color: var(--btn-bg);
+      color: #fff;
+      border-color: rgba(240, 246, 252, 0.1);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--btn-hover);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background-color: #21262d;
+      text-decoration: none;
+    }
+
+    /* Repositories / Projects Grid */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .star-btn {
+      background: #21262d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .star-btn:hover {
+      border-color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🐾 CatHub</div>
+    <nav>
+      <a href="#repos">Repositories</a>
+      <a href="#about">About</a>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Build Purr-fect Software on <span>CatHub</span></h1>
+      <p>The premier open-source platform for feline developers, keyboard walkers, and midnight zoomie optimizers.</p>
+      <div class="cta-group">
+        <a href="#repos" class="btn btn-primary">Explore Repositories</a>
+        <a href="#about" class="btn btn-secondary">Read the Meow-nifesto</a>
+      </div>
+    </section>
+
+    <section id="repos" class="container">
+      <h2 class="section-title">Featured Purr-ojects</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <h3>🐱 laser-pointer-tracker</h3>
+            <p>High-frequency computer vision library that predicts red dot trajectories with 99.9% paw accuracy.</p>
+          </div>
+          <div class="card-meta">
+            <span class="badge"><span class="dot"></span> PurrScript</span>
+            <button class="star-btn" onclick="starRepo(this)">⭐ <span>412</span></button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>📦 cardboard-box-os</h3>
+            <p>Lightweight container runtime. If it fits, it sits—and deploys cleanly to any living room floor.</p>
+          </div>
+          <div class="card-meta">
+            <span class="badge"><span class="dot" style="background:#58a6ff;"></span> MeowAssembly</span>
+            <button class="star-btn" onclick="starRepo(this)">⭐ <span>895</span></button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>KeyboardWalker.js</h3>
+            <p>Zero-dependency fuzz tester that simulates a 12-pound tabby stepping across your mechanical keyboard.</p>
+          </div>
+          <div class="card-meta">
+            <span class="badge"><span class="dot" style="background:#f1e05a;"></span> JavaScript</span>
+            <button class="star-btn" onclick="starRepo(this)">⭐ <span>1.2k</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <h2 class="section-title">About CatHub</h2>
+      <p style="color: var(--muted);">
+        CatHub is hosted on GitHub Pages. Replace these sample repositories with your own projects, cat photos, or community links by editing <code>index.html</code> in your repository.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 CatHub • Powered by GitHub Pages 🐾</p>
+  </footer>
+
+  <script>
+    function starRepo(button) {
+      const countSpan = button.querySelector('span');
+      const current = countSpan.textContent;
+      if (!button.dataset.starred) {
+        button.dataset.starred = "true";
+        button.style.borderColor = "#f78166";
+        if (!current.includes('k')) {
+          countSpan.textContent = parseInt(current, 10) + 1;
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
