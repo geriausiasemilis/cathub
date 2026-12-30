@@ -13,7 +13,7 @@ a{color:#58a6ff;text-decoration:none}
 <h1>🐱 CatHub</h1>
 <p>Build Purr-fect Software</p>
 <p><a class="btn" href="https://github.com/geriausiasemilis/cathub">GitHub</a></p>
-<p>⭐ <span id="stars">...</span> stars</p>
+<p>⭐ <span id="stars">...</span> stars &nbsp; 👀 <span id="watchers">...</span> watching</p>
 
 <h2>Projects</h2>
 <div id="projects">loading...</div>
@@ -24,32 +24,39 @@ a{color:#58a6ff;text-decoration:none}
 <script>
 const repo = "geriausiasemilis/cathub";
 
-// STAR COUNT
+// STARS + WATCHERS
 fetch(`https://api.github.com/repos/${repo}`)
 .then(r=>r.json())
-.then(d=>document.getElementById("stars").textContent = d.stargazers_count);
+.then(d=>{
+  document.getElementById("stars").textContent = d.stargazers_count;
+  document.getElementById("watchers").textContent = d.subscribers_count;
+});
 
 // PROJECTS
 fetch(`https://api.github.com/repos/${repo}/contents/projects`)
 .then(r=>r.json())
 .then(files=>{
+  if (!Array.isArray(files)) throw 0;
   document.getElementById("projects").innerHTML =
     files.filter(f=>f.type=="dir").map(f=>`
       <div class="box"><h2><a href="projects/${f.name}/">${f.name}</a></h2></div>
     `).join("") || "no projects yet";
-});
+})
+.catch(()=>document.getElementById("projects").textContent="no projects folder yet");
 
 // EVENTS
 fetch(`https://api.github.com/repos/${repo}/contents/events`)
 .then(r=>r.json())
 .then(async files=>{
+  if (!Array.isArray(files)) throw 0;
   let html = "";
   for (const f of files.filter(f=>f.name.endsWith(".md"))) {
     const text = await (await fetch(f.download_url)).text();
     html += `<div class="box">${text.replaceAll("\n","<br>")}</div>`;
   }
   document.getElementById("events").innerHTML = html || "no events yet";
-});
+})
+.catch(()=>document.getElementById("events").textContent="no events folder yet");
 </script>
 </body>
 </html>
