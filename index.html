@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CatHub — Where Cats Commit Code</title>
+  <title>CatHub — geriausiasemilis.github.io</title>
   <style>
     :root {
       --bg: #0d1117;
@@ -12,9 +12,9 @@
       --text: #e6edf3;
       --muted: #8b949e;
       --accent: #f78166;
-      --accent-hover: #ffa28b;
       --btn-bg: #238636;
       --btn-hover: #2ea043;
+      --danger: #da3633;
     }
 
     * {
@@ -25,7 +25,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
@@ -39,9 +39,9 @@
       text-decoration: underline;
     }
 
-    /* Navbar */
+    /* Header */
     header {
-      background-color: var(--surface);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 1rem 2rem;
       display: flex;
@@ -53,11 +53,8 @@
     }
 
     .logo {
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
       color: var(--text);
     }
 
@@ -72,18 +69,24 @@
       text-decoration: none;
     }
 
+    /* Main Layout */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
     /* Hero */
     .hero {
       text-align: center;
-      padding: 5rem 1.5rem 4rem;
-      max-width: 800px;
+      padding: 3.5rem 1.5rem 2rem;
+      max-width: 720px;
       margin: 0 auto;
     }
 
     .hero h1 {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-      line-height: 1.2;
+      font-size: 2.6rem;
+      margin-bottom: 0.75rem;
     }
 
     .hero span {
@@ -91,125 +94,181 @@
     }
 
     .hero p {
-      font-size: 1.2rem;
       color: var(--muted);
-      margin-bottom: 2rem;
-    }
-
-    .cta-group {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
+      font-size: 1.1rem;
+      margin-bottom: 1.75rem;
     }
 
     .btn {
-      padding: 0.75rem 1.5rem;
+      padding: 0.6rem 1.2rem;
       border-radius: 6px;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.9rem;
       cursor: pointer;
       border: 1px solid var(--border);
-      transition: background 0.2s;
+      background: var(--surface);
+      color: var(--text);
       display: inline-block;
     }
 
+    .btn:hover {
+      background: #21262d;
+      text-decoration: none;
+    }
+
     .btn-primary {
-      background-color: var(--btn-bg);
-      color: #fff;
+      background: var(--btn-bg);
       border-color: rgba(240, 246, 252, 0.1);
+      color: #fff;
     }
 
     .btn-primary:hover {
-      background-color: var(--btn-hover);
-      text-decoration: none;
+      background: var(--btn-hover);
     }
 
-    .btn-secondary {
-      background-color: var(--surface);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover {
-      background-color: #21262d;
-      text-decoration: none;
-    }
-
-    /* Repositories / Projects Grid */
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem 4rem;
-    }
-
-    .section-title {
-      font-size: 1.5rem;
-      margin-bottom: 1.5rem;
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 0.5rem;
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.5rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
+    .section-header h2 {
+      font-size: 1.4rem;
     }
 
-    .card {
-      background-color: var(--surface);
+    .header-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* Single Repo Feature Card */
+    .repo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .repo-card h3 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .repo-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Events */
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .event-card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 1.25rem;
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
     }
 
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.5rem;
-      color: var(--accent);
+    .event-date {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #58a6ff;
+      margin-bottom: 0.25rem;
     }
 
-    .card p {
+    .event-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .event-card p {
       color: var(--muted);
       font-size: 0.95rem;
-      margin-bottom: 1.25rem;
     }
 
-    .card-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background-color: var(--accent);
-    }
-
-    .star-btn {
-      background: #21262d;
+    .delete-btn {
+      background: transparent;
       border: 1px solid var(--border);
-      color: var(--text);
+      color: var(--muted);
       padding: 0.25rem 0.6rem;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
+      flex-shrink: 0;
     }
 
-    .star-btn:hover {
-      border-color: var(--muted);
+    .delete-btn:hover {
+      border-color: var(--danger);
+      color: #ff7b72;
+    }
+
+    /* Hidden Toggle Panels */
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel.open {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .form-grid input,
+    .form-grid textarea,
+    .panel textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .form-grid input:focus,
+    .form-grid textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* Footer */
@@ -218,94 +277,132 @@
       padding: 2rem;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+      margin-top: 2rem;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="logo">CatHub</div>
+    <div class="logo">🐾 CatHub</div>
     <nav>
-      <a href="#repos">Repositories</a>
-      <a href="#about">About</a>
-      <a href="https://github.com/geriausiasemilis/cathub/" target="_blank" rel="noopener">GitHub</a>
+      <a href="#repo">Repository</a>
+      <a href="#events">Events</a>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
-      <h1>Build Purr-fect Software on <span>CatHub</span></h1>
-      <p>The premier open-source platform for feline developers, keyboard walkers, and midnight zoomie optimizers.</p>
-      <div class="cta-group">
-        <a href="#repos" class="btn btn-primary">Explore Repositories</a>
-        <a href="#about" class="btn btn-secondary">Read the Meow-nifesto</a>
+      <h1>Welcome to <span>CatHub</span></h1>
+      <p>The official hub and event board for <strong>geriausiasemilis.github.io</strong>.</p>
+    </section>
+
+    <!-- SINGLE REPOSITORY SECTION -->
+    <section id="repo" class="container" style="padding-top: 0;">
+      <div class="section-header">
+        <h2>📦 Main Repository</h2>
+      </div>
+      <div class="repo-card">
+        <div>
+          <h3>geriausiasemilis / geriausiasemilis.github.io</h3>
+          <p>The single source repository powering CatHub, updates, and community events.</p>
+        </div>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-primary">
+          Open on GitHub
+        </a>
       </div>
     </section>
 
-    <section id="repos" class="container">
-      <h2 class="section-title">Featured Purr-ojects</h2>
-      <div class="grid">
-        <article class="card">
-          <div>
-            <h3>🐱 laser-pointer-tracker</h3>
-            <p>High-frequency computer vision library that predicts red dot trajectories with 99.9% paw accuracy.</p>
-          </div>
-          <div class="card-meta">
-            <span class="badge"><span class="dot"></span> PurrScript</span>
-            <button class="star-btn" onclick="starRepo(this)">⭐ <span>412</span></button>
-          </div>
-        </article>
+    <!-- EVENTS SECTION -->
+    <section id="events" class="container">
+      <div class="section-header">
+        <h2>📅 Events</h2>
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary" onclick="togglePanel('addPanel')">+ Add Event</button>
+          <button type="button" class="btn" onclick="togglePanel('exportPanel')">Export HTML</button>
+        </div>
+      </div>
 
-        <article class="card">
-          <div>
-            <h3>📦 cardboard-box-os</h3>
-            <p>Lightweight container runtime. If it fits, it sits—and deploys cleanly to any living room floor.</p>
+      <!-- Add Event Form (Hidden until clicked) -->
+      <div class="panel" id="addPanel">
+        <form class="form-grid" onsubmit="addEvent(event)">
+          <input type="text" id="eventTitle" placeholder="Event title" required />
+          <input type="date" id="eventDate" required />
+          <input type="text" id="eventLocation" class="full" placeholder="Location or link (optional)" />
+          <textarea id="eventDesc" class="full" rows="2" placeholder="Short description..." required></textarea>
+          <div class="full">
+            <button type="submit" class="btn btn-primary">Save Event</button>
           </div>
-          <div class="card-meta">
-            <span class="badge"><span class="dot" style="background:#58a6ff;"></span> MeowAssembly</span>
-            <button class="star-btn" onclick="starRepo(this)">⭐ <span>895</span></button>
-          </div>
-        </article>
+        </form>
+      </div>
 
-        <article class="card">
+      <!-- Export Panel (Hidden until clicked) -->
+      <div class="panel" id="exportPanel">
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem;">
+          Copy and paste this inside <code>&lt;div class="event-list" id="eventsList"&gt;</code> in <code>index.html</code> so all visitors see your events permanently:
+        </p>
+        <textarea id="exportCode" rows="6" readonly></textarea>
+      </div>
+
+      <!-- Events List -->
+      <div class="event-list" id="eventsList">
+        <article class="event-card">
           <div>
-            <h3>KeyboardWalker.js</h3>
-            <p>Zero-dependency fuzz tester that simulates a 12-pound tabby stepping across your mechanical keyboard.</p>
-          </div>
-          <div class="card-meta">
-            <span class="badge"><span class="dot" style="background:#f1e05a;"></span> JavaScript</span>
-            <button class="star-btn" onclick="starRepo(this)">⭐ <span>1.2k</span></button>
+            <div class="event-date">2026-12-31 • Online</div>
+            <h3>CatHub Launch Event</h3>
+            <p>Kickoff event on geriausiasemilis.github.io.</p>
           </div>
         </article>
       </div>
-    </section>
-
-    <section id="about" class="container">
-      <h2 class="section-title">About CatHub</h2>
-      <p style="color: var(--muted);">
-        CatHub is hosted on GitHub Pages. Replace these sample repositories with your own projects, cat photos, or community links by editing <code>index.html</code> in your repository.
-      </p>
     </section>
   </main>
 
   <footer>
-    <p>© 2026 CatHub • Powered by GitHub Pages 🐾</p>
+    <p>© 2026 CatHub • <a href="https://github.io">geriausiasemilis.github.io</a></p>
   </footer>
 
   <script>
-    function starRepo(button) {
-      const countSpan = button.querySelector('span');
-      const current = countSpan.textContent;
-      if (!button.dataset.starred) {
-        button.dataset.starred = "true";
-        button.style.borderColor = "#f78166";
-        if (!current.includes('k')) {
-          countSpan.textContent = parseInt(current, 10) + 1;
-        }
+    const STORAGE_KEY = 'cathub_events_v2';
+
+    function getEvents() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
       }
     }
-  </script>
 
-</body>
-</html>
+    function saveEvents(events) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function togglePanel(id) {
+      const panel = document.getElementById(id);
+      const isOpen = panel.classList.contains('open');
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('open'));
+      if (!isOpen) {
+        panel.classList.add('open');
+        if (id === 'exportPanel') updateExport();
+      }
+    }
+
+    function renderEvents() {
+      const list = document.getElementById('eventsList');
+      list.querySelectorAll('.custom-event').forEach(el => el.remove());
+
+      getEvents().forEach((ev, index) => {
+        const card = document.createElement('article');
+        card.className = 'event-card custom-event';
+        const loc = ev.location ? ` • ${escapeHTML(ev.location)}` : '';
+        card.innerHTML = `
+          <div>
+            <div class="event-date">${escapeHTML(ev.date)}${loc}</div>
+            <h3>${escapeHTML(ev.title)}</h3>
